@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Analysis Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header> Text Analysis Dashboard</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Document Info</h2>
+    <p><b>File:</b> summer_draft_v2.txt</p>
+    <p><b>Word Count:</b> 2,346</p>
+    <a href="details.html" class="details-link">🔎 View Full Analysis</a>
+  </div>
+
+  <div class="card">
+    <h2>Sentiment Overview</h2>
+    <canvas id="sentimentChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Keywords & Frequencies</h2>
+    <canvas id="keywordsChart"></canvas>
+  </div>
+
+  <div class="card themes">
+    <h2>Themes & Clusters</h2>
+    <span>Beauty</span>
+    <span>Time & Mortality</span>
+    <span>Nature</span>
+    <span>Seasons</span>
+    <span>Aging</span>
+  </div>
+
+  <div class="card">
+    <h2>Emotional Patterns</h2>
+    <canvas id="emotionChart"></canvas>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 Text Analysis Dashboard
+</footer>
+
+<script>
+  // Sentiment Chart
+  new Chart(document.getElementById('sentimentChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Positive', 'Neutral', 'Negative'],
+      datasets: [{
+        label: 'Sentiment %',
+        data: [60, 30, 10],
+        backgroundColor: ['#48A0A9', '#BECBCB', '#9DAAAA']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, max: 100 } }
+    }
+  });
+
+  // Keywords Chart
+  new Chart(document.getElementById('keywordsChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Love', 'Beauty', 'Time', 'Eternal', 'Summer'],
+      datasets: [{
+        label: 'Frequency',
+        data: [48, 31, 22, 14, 12],
+        backgroundColor: '#257881'
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true } }
+    }
+  });
+
+  // Emotion Chart
+  new Chart(document.getElementById('emotionChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['Start', 'Middle', 'End'],
+      datasets: [
+        { label: 'Joy', data: [10, 50, 40], borderColor: '#257881', fill: false },
+        { label: 'Trust', data: [20, 40, 35], borderColor: '#48A0A9', fill: false },
+        { label: 'Sadness', data: [5, 25, 15], borderColor: '#9DAAAA', fill: false },
+        { label: 'Surprise', data: [15, 30, 20], borderColor: '#84EBE7', fill: false }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+</script>
+
+</body>
+</html>
